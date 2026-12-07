@@ -1,6 +1,8 @@
+import { useLanguage } from '../context/LanguageContext'
 import './Footer.css'
 
 const Footer = () => {
+  const { t } = useLanguage()
   const currentYear = new Date().getFullYear()
 
   return (
@@ -10,25 +12,24 @@ const Footer = () => {
           <div className="footer__brand">
             <a href="#accueil" className="footer__logo">Ayoub</a>
             <p className="footer__tagline">
-              Ingénieur Data & Software passionné par la création
-              d'applications intelligentes et innovantes.
+              {t.footer.tagline}
             </p>
           </div>
 
           <div className="footer__links">
-            <h4>Navigation</h4>
+            <h4>{t.footer.navigation}</h4>
             <ul>
-              <li><a href="#accueil">Accueil</a></li>
-              <li><a href="#apropos">À propos</a></li>
-              <li><a href="#projets">Projets</a></li>
-              <li><a href="#competences">Compétences</a></li>
+              <li><a href="#accueil">{t.nav.home}</a></li>
+              <li><a href="#apropos">{t.nav.about}</a></li>
+              <li><a href="#projets">{t.nav.projects}</a></li>
+              <li><a href="#competences">{t.nav.skills}</a></li>
             </ul>
           </div>
 
           
 
           <div className="footer__socials-section">
-            <h4>Suivez-moi</h4>
+            <h4>{t.footer.followMe}</h4>
             <div className="footer__socials">
               <a href="https://github.com/ayouub17" target="_blank" rel="noopener noreferrer" aria-label="GitHub" className="footer__social">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
@@ -45,8 +46,8 @@ const Footer = () => {
         </div>
 
         <div className="footer__bottom">
-          <p>&copy; {currentYear} Ayoub ELHANAFI. Tous droits réservés.</p>
-          <p>Conçu et développé avec ❤️</p>
+          <p>&copy; {currentYear} Ayoub ELHANAFI. {t.footer.rights}</p>
+          <p>{t.footer.madeWith}</p>
         </div>
       </div>
     </footer>

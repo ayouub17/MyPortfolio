@@ -1,20 +1,28 @@
 import { useState, useEffect } from 'react'
+import { useLanguage } from '../context/LanguageContext'
+import type { Language } from '../i18n/translations'
 import './Navbar.css'
 
-
-const navLinks = [
-  { label: 'Accueil', href: '#accueil' },
-  { label: 'À propos', href: '#apropos' },
-  { label: 'Projets', href: '#projets' },
-  { label: 'Compétences', href: '#competences' },
-  { label: 'Certifications', href: '#certifications' },
-  { label: 'Contact', href: '#contact' },
+const languages: { code: Language; label: string }[] = [
+  { code: 'fr', label: 'FR' },
+  { code: 'en', label: 'EN' },
+  { code: 'ar', label: 'AR' },
 ]
 
 const Navbar = () => {
+  const { language, setLanguage, t } = useLanguage()
   const [isOpen, setIsOpen] = useState(false)
   const [activeSection, setActiveSection] = useState('accueil')
   const [scrolled, setScrolled] = useState(false)
+
+  const navLinks = [
+    { label: t.nav.home, href: '#accueil' },
+    { label: t.nav.about, href: '#apropos' },
+    { label: t.nav.projects, href: '#projets' },
+    { label: t.nav.skills, href: '#competences' },
+    { label: t.nav.certifications, href: '#certifications' },
+    { label: t.nav.contact, href: '#contact' },
+  ]
 
   useEffect(() => {
     const handleScroll = () => {
@@ -74,6 +82,19 @@ const Navbar = () => {
             </li>
           ))}
         </ul>
+
+        <div className="navbar__lang-switcher" role="group" aria-label="Language switcher">
+          {languages.map(lang => (
+            <button
+              key={lang.code}
+              type="button"
+              className={`navbar__lang-btn ${language === lang.code ? 'navbar__lang-btn--active' : ''}`}
+              onClick={() => setLanguage(lang.code)}
+            >
+              {lang.label}
+            </button>
+          ))}
+        </div>
 
         <button 
           className={`navbar__toggle ${isOpen ? 'navbar__toggle--open' : ''}`}

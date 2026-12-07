@@ -1,16 +1,19 @@
+import { useLanguage } from '../context/LanguageContext'
 import './About.css'
 
 const About = () => {
+  const { t } = useLanguage()
+
   return (
     <section id="apropos" className="section about">
       <div className="container">
         <div className="section-header">
           <div>
-            <h2>À propos de moi</h2>
-            <p>Découvrez qui je suis et mon parcours</p>
+            <h2>{t.about.title}</h2>
+            <p>{t.about.subtitle}</p>
           </div>
           <a href="#" className="section-link">
-            Voir plus <span>→</span>
+            {t.about.seeMore} <span>→</span>
           </a>
         </div>
 
@@ -23,12 +26,9 @@ const About = () => {
 
           <div className="about__info animate-slide-right">
             <h3 className="about__name">Ayoub ELHANAFI</h3>
-            <span className="about__title">Ingénieur Data & Software</span>
+            <span className="about__title">{t.about.role}</span>
             <p className="about__text">
-              Je suis un Ingénieur Data & Software focalisé sur la création d'applications intelligentes, scalables et
-              orientées données. Mon travail combine le génie logiciel, les systèmes de données et
-              l'apprentissage automatique pour résoudre des problèmes concrets. J'ai de l'expérience dans le
-              développement de plateformes full-stack, de pipelines ETL et de modèles d'IA.
+              {t.about.text}
             </p>
 
             <div className="about__details">
@@ -42,7 +42,7 @@ const About = () => {
               </div>
               <div className="about__detail">
                 <span className="about__detail-icon">📍</span>
-                <span>Rabat, Maroc</span>
+                <span>{t.about.location}</span>
               </div>
             </div>
 
@@ -60,7 +60,7 @@ const About = () => {
             </div>
 
             <a href="#contact" className="btn-primary about__cta">
-              En savoir plus sur moi <span>→</span>
+              {t.about.cta} <span>→</span>
             </a>
           </div>
         </div>

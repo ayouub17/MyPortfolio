@@ -1,7 +1,9 @@
 import { useState } from 'react'
+import { useLanguage } from '../context/LanguageContext'
 import './Contact.css'
 
 const Contact = () => {
+  const { t } = useLanguage()
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -24,15 +26,15 @@ const Contact = () => {
       <div className="container">
         <div className="section-header">
           <div>
-            <h2>Me Contacter</h2>
-            <p>N'hésitez pas à me contacter pour toute collaboration</p>
+            <h2>{t.contact.title}</h2>
+            <p>{t.contact.subtitle}</p>
           </div>
         </div>
 
         <div className="contact__content">
           <div className="contact__info animate-slide-left">
-            <h3>Discutons ensemble</h3>
-            <p>Je suis disponible pour des opportunités de collaboration, des projets freelance ou des postes à temps plein.</p>
+            <h3>{t.contact.heading}</h3>
+            <p>{t.contact.description}</p>
             
             <div className="contact__details">
               <div className="contact__detail">
@@ -43,7 +45,7 @@ const Contact = () => {
                   </svg>
                 </div>
                 <div>
-                  <span className="contact__detail-label">Email</span>
+                  <span className="contact__detail-label">{t.contact.emailLabel}</span>
                   <a href="mailto:ayoubelhanafi7@outlook.com">ayoubelhanafi7@outlook.com</a>
                 </div>
               </div>
@@ -55,7 +57,7 @@ const Contact = () => {
                   </svg>
                 </div>
                 <div>
-                  <span className="contact__detail-label">Téléphone</span>
+                  <span className="contact__detail-label">{t.contact.phoneLabel}</span>
                   <a href="tel:+212642976830">+212 642 97 68 30</a>
                 </div>
               </div>
@@ -68,8 +70,8 @@ const Contact = () => {
                   </svg>
                 </div>
                 <div>
-                  <span className="contact__detail-label">Localisation</span>
-                  <span>Rabat, Maroc</span>
+                  <span className="contact__detail-label">{t.contact.locationLabel}</span>
+                  <span>{t.contact.locationValue}</span>
                 </div>
               </div>
             </div>
@@ -78,24 +80,24 @@ const Contact = () => {
           <form className="contact__form animate-slide-right" onSubmit={handleSubmit}>
             <div className="contact__form-row">
               <div className="contact__form-group">
-                <label htmlFor="contact-name">Nom complet</label>
+                <label htmlFor="contact-name">{t.contact.form.nameLabel}</label>
                 <input
                   id="contact-name"
                   type="text"
                   name="name"
-                  placeholder="Votre nom"
+                  placeholder={t.contact.form.namePlaceholder}
                   value={formData.name}
                   onChange={handleChange}
                   required
                 />
               </div>
               <div className="contact__form-group">
-                <label htmlFor="contact-email">Email</label>
+                <label htmlFor="contact-email">{t.contact.form.emailLabel}</label>
                 <input
                   id="contact-email"
                   type="email"
                   name="email"
-                  placeholder="votre@email.com"
+                  placeholder={t.contact.form.emailPlaceholder}
                   value={formData.email}
                   onChange={handleChange}
                   required
@@ -103,23 +105,23 @@ const Contact = () => {
               </div>
             </div>
             <div className="contact__form-group">
-              <label htmlFor="contact-subject">Sujet</label>
+              <label htmlFor="contact-subject">{t.contact.form.subjectLabel}</label>
               <input
                 id="contact-subject"
                 type="text"
                 name="subject"
-                placeholder="Sujet de votre message"
+                placeholder={t.contact.form.subjectPlaceholder}
                 value={formData.subject}
                 onChange={handleChange}
                 required
               />
             </div>
             <div className="contact__form-group">
-              <label htmlFor="contact-message">Message</label>
+              <label htmlFor="contact-message">{t.contact.form.messageLabel}</label>
               <textarea
                 id="contact-message"
                 name="message"
-                placeholder="Votre message..."
+                placeholder={t.contact.form.messagePlaceholder}
                 rows={5}
                 value={formData.message}
                 onChange={handleChange}
@@ -127,7 +129,7 @@ const Contact = () => {
               ></textarea>
             </div>
             <button type="submit" className="btn-primary contact__submit">
-              Envoyer le message
+              {t.contact.form.submit}
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                 <line x1="22" y1="2" x2="11" y2="13"/>
                 <polygon points="22 2 15 22 11 13 2 9 22 2"/>

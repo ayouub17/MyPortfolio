@@ -1,49 +1,46 @@
+import { useLanguage } from '../context/LanguageContext'
 import './Skills.css'
 
-interface SkillCategory {
-  title: string
-  skills: string[]
-}
-
-const skillCategories: SkillCategory[] = [
-  
-  {
-    title: 'Développement Backend',
-    skills: ['Java', 'Spring Boot', 'Hibernate', 'Node.js', 'Express', 'Python'],
-  },
-  {
-    title: 'Développement Frontend',
-    skills: ['JavaScript', 'React', 'Next.js', 'TypeScript', 'HTML5/CSS3', 'angular'],
-  },
-  {
-    title: 'Base de données',
-    skills: ['PostgreSQL', 'MySQL', 'Oracle','SQLite'],
-  },
-  {
-    title: 'Data & IA',
-    skills: ['Python', 'Pandas', 'Scikit-learn', 'NumPy','Streamlit'],
-  },
-  {
-    title: 'DevOps & Cloud',
-    skills: ['Docker', 'Git', 'GitHub Actions', 'Linux', 'CI/CD'],
-  },
- {
-    title: 'Data Engineering',
-    skills: ['SQL', 'ETL / ELT', 'Data Warehousing', 'Data Pipelines','Big Data'],
-  } 
-]
-
 const Skills = () => {
+  const { t } = useLanguage()
+
+  const skillCategories = [
+    {
+      title: t.skills.categories.backend,
+      skills: ['Java', 'Spring Boot', 'Hibernate', 'Node.js', 'Express', 'Python'],
+    },
+    {
+      title: t.skills.categories.frontend,
+      skills: ['JavaScript', 'React', 'Next.js', 'TypeScript', 'HTML5/CSS3', 'angular'],
+    },
+    {
+      title: t.skills.categories.database,
+      skills: ['PostgreSQL', 'MySQL', 'Oracle', 'SQLite'],
+    },
+    {
+      title: t.skills.categories.dataAi,
+      skills: ['Python', 'Pandas', 'Scikit-learn', 'NumPy', 'Streamlit'],
+    },
+    {
+      title: t.skills.categories.devops,
+      skills: ['Docker', 'Git', 'GitHub Actions', 'Linux', 'CI/CD'],
+    },
+    {
+      title: t.skills.categories.dataEng,
+      skills: ['SQL', 'ETL / ELT', 'Data Warehousing', 'Data Pipelines', 'Big Data'],
+    },
+  ]
+
   return (
     <section id="competences" className="section section-alt skills">
       <div className="container">
         <div className="section-header">
           <div>
-            <h2>Mes Compétences</h2>
-            <p>Mes compétences techniques et mon niveau d'expertise</p>
+            <h2>{t.skills.title}</h2>
+            <p>{t.skills.subtitle}</p>
           </div>
           <a href="#" className="section-link">
-            Voir tout <span>→</span>
+            {t.skills.seeAll} <span>→</span>
           </a>
         </div>
 
