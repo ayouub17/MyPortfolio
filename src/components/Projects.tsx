@@ -10,7 +10,7 @@ interface Project {
 
 const projects: Project[] = [
   {
-    title: 'Pipeline de streaming temps r´eel pour l’analyse des transports publics',
+    title: 'Pipeline de streaming temps réel pour l’analyse des transports publics',
     description: 'Conception et d\'eploiement d’un pipeline de données streaming de bout en bout pour traiter les flux de transport public avec une diffusion d’´ev´enements ordonn´es via Apache Kafka',
     image: '/project7.png',
     tags: ['Kafka', 'Python', 'Pytest','Streamlit'],
