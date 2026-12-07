@@ -10,10 +10,17 @@ interface Project {
 
 const projects: Project[] = [
   {
+    title: 'Pipeline de streaming temps r´eel pour l’analyse des transports publics',
+    description: 'Conception et d\'eploiement d’un pipeline de données streaming de bout en bout pour traiter les flux de transport public avec une diffusion d’´ev´enements ordonn´es via Apache Kafka',
+    image: '/project7.png',
+    tags: ['Kafka', 'Python', 'Pytest','Streamlit'],
+    sourceUrl: 'https://github.com/ayouub17?tab=repositories',
+  },
+  {
     title: 'AI Tools Sentiment Analysis',
     description: 'Pipeline complet d\'analyse de sentiments comparant les réponses de plusieurs outils d \'IA à l\'aide de techniques de web scraping, de traitement de données et de visualisation des résultats.',
     image: '/project1.jpg',
-    tags: ['NLP', 'Python', 'Sentiment Analysis','Web Scraping'],
+    tags: ['NLP', 'Python', 'Sentiment Analysis','Docker','Streamlit'],
     sourceUrl: 'https://github.com/ayouub17/ai-tools-sentiment-analysis',
   },
   {
