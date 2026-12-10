@@ -5,7 +5,7 @@ const projectMeta = [
   {
     image: '/project7.png',
     tags: ['Kafka', 'Python', 'Pytest', 'Streamlit'],
-    sourceUrl: 'https://github.com/ayouub17?tab=repositories',
+    sourceUrl: 'https://github.com/ayouub17/realtime-transit-kafka-pipeline',
   },
   {
     image: '/project1.jpg',
