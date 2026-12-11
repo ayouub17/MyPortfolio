@@ -3,6 +3,12 @@ import './Certifications.css'
 
 const certMeta = [
   {
+    issuer: 'DataCamp',
+    year: '2026',
+    tags: ['Python', 'SQL', 'Data Scraping','Data Cleaning','Data processing'],
+    url: 'https://www.datacamp.com/certificate/DEA0010958667546',
+  },
+  {
     issuer: 'Codecademy',
     year: '2025',
     tags: ['React', 'JavaScript', 'Frontend'],
