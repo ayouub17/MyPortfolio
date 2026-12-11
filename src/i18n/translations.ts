@@ -184,6 +184,11 @@ export const translations: Record<Language, Translation> = {
       viewAllCerts: 'Voir toutes les certifications',
       items: [
         {
+          title: 'Data Engineer Associate',
+          description:
+            "Certification validant les compétences en ingénierie des données : extraction (Python, SQL), nettoyage, transformation et traitement de données.",
+        },
+        {
           title: 'Learn React Course',
           description:
             'Formation pratique sur React couvrant la création de composants, les Hooks et le développement des interfaces utilisateur modernes et interactives.',
@@ -323,6 +328,11 @@ export const translations: Record<Language, Translation> = {
       viewAllCerts: 'View all certifications',
       items: [
         {
+          title: 'Data Engineer Associate',
+          description:
+            'Certification validating data engineering skills: data extraction (Python, SQL), cleaning, transformation, and data processing.',
+        },
+        {
           title: 'Learn React Course',
           description:
             'Hands-on React training covering component creation, Hooks, and building modern interactive user interfaces.',
@@ -461,6 +471,11 @@ export const translations: Record<Language, Translation> = {
       viewCert: 'عرض الشهادة',
       viewAllCerts: 'عرض جميع الشهادات',
       items: [
+        {
+          title: 'Data Engineer Associate',
+          description:
+            'شهادة تثبت مهارات هندسة البيانات: استخراج البيانات (Python وSQL)، تنظيفها، تحويلها ومعالجتها.',
+        },
         {
           title: 'دورة تعلم React',
           description:
