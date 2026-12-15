@@ -10,15 +10,42 @@ const Contact = () => {
     subject: '',
     message: '',
   })
+  const [status, setStatus] = useState<'idle' | 'sending' | 'success' | 'error'>('idle')
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     setFormData(prev => ({ ...prev, [e.target.name]: e.target.value }))
   }
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
-    // Handle form submission
-    console.log('Form submitted:', formData)
+    setStatus('sending')
+
+    try {
+      const response = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify({
+          access_key: import.meta.env.VITE_WEB3FORMS_KEY,
+          name: formData.name,
+          email: formData.email,
+          subject: formData.subject,
+          message: formData.message,
+        }),
+      })
+
+      const result = await response.json()
+      if (result.success) {
+        setStatus('success')
+        setFormData({ name: '', email: '', subject: '', message: '' })
+      } else {
+        setStatus('error')
+      }
+    } catch {
+      setStatus('error')
+    }
   }
 
   return (
@@ -128,13 +155,19 @@ const Contact = () => {
                 required
               ></textarea>
             </div>
-            <button type="submit" className="btn-primary contact__submit">
-              {t.contact.form.submit}
+            <button type="submit" className="btn-primary contact__submit" disabled={status === 'sending'}>
+              {status === 'sending' ? t.contact.form.sending : t.contact.form.submit}
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                 <line x1="22" y1="2" x2="11" y2="13"/>
                 <polygon points="22 2 15 22 11 13 2 9 22 2"/>
               </svg>
             </button>
+            {status === 'success' && (
+              <p className="contact__status contact__status--success">{t.contact.form.success}</p>
+            )}
+            {status === 'error' && (
+              <p className="contact__status contact__status--error">{t.contact.form.error}</p>
+            )}
           </form>
         </div>
       </div>

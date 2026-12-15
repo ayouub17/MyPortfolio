@@ -80,6 +80,9 @@ export interface Translation {
       messageLabel: string
       messagePlaceholder: string
       submit: string
+      sending: string
+      success: string
+      error: string
     }
   }
   footer: {
@@ -225,6 +228,9 @@ export const translations: Record<Language, Translation> = {
         messageLabel: 'Message',
         messagePlaceholder: 'Votre message...',
         submit: 'Envoyer le message',
+        sending: 'Envoi en cours...',
+        success: 'Message envoyé avec succès !',
+        error: "Une erreur est survenue. Veuillez réessayer.",
       },
     },
     footer: {
@@ -271,7 +277,7 @@ export const translations: Record<Language, Translation> = {
         frontend: 'Frontend Development',
         database: 'Databases',
         dataAi: 'Data & AI',
-        devops: 'DevOps & Cloud',
+        devops: 'DevOps & Cloud',   
         dataEng: 'Data Engineering',
       },
     },
@@ -369,6 +375,9 @@ export const translations: Record<Language, Translation> = {
         messageLabel: 'Message',
         messagePlaceholder: 'Your message...',
         submit: 'Send message',
+        sending: 'Sending...',
+        success: 'Message sent successfully!',
+        error: 'An error occurred. Please try again.',
       },
     },
     footer: {
@@ -512,6 +521,9 @@ export const translations: Record<Language, Translation> = {
         messageLabel: 'الرسالة',
         messagePlaceholder: 'رسالتك...',
         submit: 'إرسال الرسالة',
+        sending: 'جاري الإرسال...',
+        success: 'تم إرسال الرسالة بنجاح!',
+        error: 'حدث خطأ. يرجى المحاولة مرة أخرى.',
       },
     },
     footer: {
