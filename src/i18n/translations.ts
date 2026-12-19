@@ -277,7 +277,7 @@ export const translations: Record<Language, Translation> = {
         frontend: 'Frontend Development',
         database: 'Databases',
         dataAi: 'Data & AI',
-        devops: 'DevOps & Cloud',   
+        devops: 'DevOps & Cloud',
         dataEng: 'Data Engineering',
       },
     },
