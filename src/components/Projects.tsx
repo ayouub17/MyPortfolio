@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { useLanguage } from '../context/LanguageContext'
 import './Projects.css'
 
@@ -41,11 +42,13 @@ const projectMeta = [
 
 const Projects = () => {
   const { t } = useLanguage()
+  const [showAll, setShowAll] = useState(false)
 
   const projects = t.projects.items.map((item, idx) => ({
     ...item,
     ...projectMeta[idx],
   }))
+  const visibleProjects = showAll ? projects : projects.slice(0, 6)
 
   return (
     <section id="projets" className="section projects">
@@ -55,13 +58,18 @@ const Projects = () => {
             <h2>{t.projects.title}</h2>
             <p>{t.projects.subtitle}</p>
           </div>
-          <a href="#" className="section-link">
-            {t.projects.seeAll} <span>→</span>
-          </a>
+          <button
+            type="button"
+            className="section-link"
+            onClick={() => setShowAll(prev => !prev)}
+            style={{ background: 'none', border: 'none', cursor: 'pointer', fontFamily: 'inherit' }}
+          >
+            {showAll ? '−' : t.projects.seeAll} <span>→</span>
+          </button>
         </div>
 
         <div className="projects__grid">
-          {projects.map((project, index) => (
+          {visibleProjects.map((project, index) => (
             <div 
               key={project.title} 
               className="projects__card"
@@ -79,12 +87,9 @@ const Projects = () => {
                 <h3 className="projects__card-title">{project.title}</h3>
                 <p className="projects__card-description">{project.description}</p>
                 <div className="projects__card-tags">
-                  {project.tags.slice(0, 3).map(tag => (
+                  {project.tags.map(tag => (
                     <span key={tag} className="tag">{tag}</span>
                   ))}
-                  {project.tags.length > 3 && (
-                    <span className="skills__more">+{project.tags.length - 3}</span>
-                  )}
                 </div>
                 <a href={project.sourceUrl} className="projects__source-link">
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
@@ -97,11 +102,17 @@ const Projects = () => {
           ))}
         </div>
 
-        <div className="projects__cta">
-          <a href="#" className="btn-primary">
-            {t.projects.viewAllProjects} <span>→</span>
-          </a>
-        </div>
+        {projects.length > 6 && (
+          <div className="projects__cta">
+            <button
+              type="button"
+              className="btn-primary"
+              onClick={() => setShowAll(prev => !prev)}
+            >
+              {showAll ? '−' : t.projects.viewAllProjects} <span>→</span>
+            </button>
+          </div>
+        )}
       </div>
     </section>
   )

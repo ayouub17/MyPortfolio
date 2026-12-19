@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { useLanguage } from '../context/LanguageContext'
 import './Certifications.css'
 
@@ -30,11 +31,13 @@ const certMeta = [
 
 const Certifications = () => {
   const { t } = useLanguage()
+  const [showAll, setShowAll] = useState(false)
 
   const certifications = t.certifications.items.map((item, idx) => ({
     ...item,
     ...certMeta[idx],
   }))
+  const visibleCertifications = showAll ? certifications : certifications.slice(0, 2)
 
   return (
     <section id="certifications" className="section section-alt certifications">
@@ -44,13 +47,18 @@ const Certifications = () => {
             <h2>{t.certifications.title}</h2>
             <p>{t.certifications.subtitle}</p>
           </div>
-          <a href="#" className="section-link">
-            {t.certifications.seeAll} <span>→</span>
-          </a>
+          <button
+            type="button"
+            className="section-link"
+            onClick={() => setShowAll(prev => !prev)}
+            style={{ background: 'none', border: 'none', cursor: 'pointer', fontFamily: 'inherit' }}
+          >
+            {showAll ? '−' : t.certifications.seeAll} <span>→</span>
+          </button>
         </div>
 
         <div className="certifications__grid">
-          {certifications.map((cert, index) => (
+          {visibleCertifications.map((cert, index) => (
             <div 
               key={cert.title} 
               className="certifications__card"
@@ -86,11 +94,17 @@ const Certifications = () => {
           ))}
         </div>
 
-        <div className="certifications__cta">
-          <a href="#" className="btn-primary">
-            {t.certifications.viewAllCerts} <span>→</span>
-          </a>
-        </div>
+        {certifications.length > 2 && (
+          <div className="certifications__cta">
+            <button
+              type="button"
+              className="btn-primary"
+              onClick={() => setShowAll(prev => !prev)}
+            >
+              {showAll ? '−' : t.certifications.viewAllCerts} <span>→</span>
+            </button>
+          </div>
+        )}
       </div>
     </section>
   )

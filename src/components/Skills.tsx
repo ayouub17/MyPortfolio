@@ -53,12 +53,9 @@ const Skills = () => {
             >
               <h3 className="skills__card-title">{category.title}</h3>
               <div className="skills__tags">
-                {category.skills.slice(0, 5).map(skill => (
+                {category.skills.map(skill => (
                   <span key={skill} className="tag">{skill}</span>
                 ))}
-                {category.skills.length > 5 && (
-                  <span className="skills__more">+{category.skills.length - 5}</span>
-                )}
               </div>
             </div>
           ))}

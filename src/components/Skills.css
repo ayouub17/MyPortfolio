@@ -32,6 +32,12 @@
 }
 
 .skills__more {
+  cursor: pointer;
+  border: none;
+  background: transparent;
+  padding: 0 4px;
+  font-family: inherit;
+}
   display: inline-flex;
   align-items: center;
   padding: 4px 12px;

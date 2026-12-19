@@ -239,7 +239,7 @@ export const translations: Record<Language, Translation> = {
       navigation: 'Navigation',
       followMe: 'Suivez-moi',
       rights: 'Tous droits réservés.',
-      madeWith: 'Conçu et développé avec ❤️',
+      madeWith: 'Conçu et développé avec Khouyée',
     },
   },
   en: {
@@ -386,7 +386,7 @@ export const translations: Record<Language, Translation> = {
       navigation: 'Navigation',
       followMe: 'Follow me',
       rights: 'All rights reserved.',
-      madeWith: 'Designed and developed with ❤️',
+      madeWith: 'Designed and developed by Khouyée',
     },
   },
   ar: {
@@ -531,7 +531,7 @@ export const translations: Record<Language, Translation> = {
       navigation: 'التنقل',
       followMe: 'تابعني',
       rights: 'جميع الحقوق محفوظة.',
-      madeWith: 'صُمم وطُوّر بـ ❤️',
+      madeWith: 'صُمم وطُوّر بـ خويي',
     },
   },
 }

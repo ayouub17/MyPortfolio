@@ -11,6 +11,7 @@ const Contact = () => {
     message: '',
   })
   const [status, setStatus] = useState<'idle' | 'sending' | 'success' | 'error'>('idle')
+  const [errorMessage, setErrorMessage] = useState('')
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     setFormData(prev => ({ ...prev, [e.target.name]: e.target.value }))
@@ -19,6 +20,14 @@ const Contact = () => {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
     setStatus('sending')
+    setErrorMessage('')
+
+    const accessKey = import.meta.env.VITE_WEB3FORMS_KEY
+    if (!accessKey || accessKey === 'votre_access_key_ici') {
+      setStatus('error')
+      setErrorMessage('Clé Web3Forms manquante (VITE_WEB3FORMS_KEY).')
+      return
+    }
 
     try {
       const response = await fetch('https://api.web3forms.com/submit', {
@@ -28,7 +37,7 @@ const Contact = () => {
           Accept: 'application/json',
         },
         body: JSON.stringify({
-          access_key: import.meta.env.VITE_WEB3FORMS_KEY,
+          access_key: accessKey,
           name: formData.name,
           email: formData.email,
           subject: formData.subject,
@@ -42,9 +51,11 @@ const Contact = () => {
         setFormData({ name: '', email: '', subject: '', message: '' })
       } else {
         setStatus('error')
+        setErrorMessage(result.message || t.contact.form.error)
       }
-    } catch {
+    } catch (err) {
       setStatus('error')
+      setErrorMessage(err instanceof Error ? err.message : t.contact.form.error)
     }
   }
 
@@ -166,7 +177,9 @@ const Contact = () => {
               <p className="contact__status contact__status--success">{t.contact.form.success}</p>
             )}
             {status === 'error' && (
-              <p className="contact__status contact__status--error">{t.contact.form.error}</p>
+              <p className="contact__status contact__status--error">
+                {errorMessage || t.contact.form.error}
+              </p>
             )}
           </form>
         </div>
