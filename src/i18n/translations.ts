@@ -239,7 +239,7 @@ export const translations: Record<Language, Translation> = {
       navigation: 'Navigation',
       followMe: 'Suivez-moi',
       rights: 'Tous droits réservés.',
-      madeWith: 'Conçu et développé avec Khouyée',
+      madeWith: 'Conçu et développé par Khouyée',
     },
   },
   en: {
@@ -531,7 +531,7 @@ export const translations: Record<Language, Translation> = {
       navigation: 'التنقل',
       followMe: 'تابعني',
       rights: 'جميع الحقوق محفوظة.',
-      madeWith: 'صُمم وطُوّر بـ خويي',
+      madeWith: 'صُمم وطُوّر من طرف خويي',
     },
   },
 }
